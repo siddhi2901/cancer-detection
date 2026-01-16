@@ -4,6 +4,13 @@ import joblib
 import streamlit as st
 import os
 
+MODEL_PATH=os.path.join(os.path.dirname(__file__), "SVC.joblib")
+
+@st.cache_resource
+def load_model():
+    return joblib.load("SVC.joblib")
+model=load_model()
+
 model=joblib.load("svc.joblib")
 
 st.set_page_config(
